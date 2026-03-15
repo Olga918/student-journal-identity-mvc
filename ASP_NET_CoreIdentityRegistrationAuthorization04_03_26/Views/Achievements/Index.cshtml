@@ -1,0 +1,68 @@
+@model ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.AchievementOverviewViewModel
+@{
+    ViewData["Title"] = "My Achievements";
+}
+
+<h2>My Achievements</h2>
+
+<h4>Current grades by subject</h4>
+@if (!Model.LatestGradesBySubject.Any())
+{
+    <div class="alert alert-info">No grades yet.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Date</th>
+                <th>Teacher</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var entry in Model.LatestGradesBySubject)
+        {
+            <tr>
+                <td>@entry.Subject?.Name</td>
+                <td>@entry.Grade</td>
+                <td>@entry.GradedAt.ToLocalTime().ToString("g")</td>
+                <td>@entry.GradedByEmail</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<h4 class="mt-4">Grade history</h4>
+@if (!Model.GradeHistory.Any())
+{
+    <div class="alert alert-info">History is empty.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Grade</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Teacher</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var entry in Model.GradeHistory)
+        {
+            <tr>
+                <td>@entry.Subject?.Name</td>
+                <td>@entry.Grade</td>
+                <td>@entry.Comment</td>
+                <td>@entry.GradedAt.ToLocalTime().ToString("g")</td>
+                <td>@entry.GradedByEmail</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

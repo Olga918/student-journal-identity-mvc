@@ -1,0 +1,40 @@
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.Subject>
+@{
+    ViewData["Title"] = "Journal Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Journal Management</h2>
+    <div>
+        <a class="btn btn-primary" asp-action="CreateSubject">Create subject</a>
+        <a class="btn btn-success" asp-action="AssignGrade">Assign grade</a>
+    </div>
+</div>
+
+@if (TempData["JournalStatus"] is string status)
+{
+    <div class="alert alert-success">@status</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No subjects created yet.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Subject</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var subject in Model)
+        {
+            <tr>
+                <td>@subject.Name</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

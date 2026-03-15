@@ -1,0 +1,72 @@
+@model ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "My profile";
+}
+
+<h2>My profile</h2>
+
+@if (TempData["ProfileStatus"] is string status)
+{
+    <div class="alert alert-success">@status</div>
+}
+
+<form asp-action="Index" method="post" class="mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BirthYear" class="form-label"></label>
+        <input asp-for="BirthYear" class="form-control" />
+        <span asp-validation-for="BirthYear" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save profile</button>
+</form>
+
+<h3>My articles</h3>
+
+@if (!Model.MyPosts.Any())
+{
+    <div class="alert alert-info">You have not published any articles yet.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Published</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var post in Model.MyPosts)
+        {
+            <tr>
+                <td>@post.Title</td>
+                <td>@post.PublishedAt.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

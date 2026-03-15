@@ -1,0 +1,28 @@
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.BlogPost>
+@{
+    ViewData["Title"] = "Blog";
+}
+
+<h2>All Blog Articles</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No articles yet.</div>
+}
+else
+{
+    @foreach (var post in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="card-title">@post.Title</h4>
+                <p class="card-text">@post.Description</p>
+                <small class="text-muted">
+                    Published: @post.PublishedAt.ToLocalTime().ToString("g")
+                    |
+                    Author: @(post.Author?.FullName ?? post.Author?.Email ?? "Unknown")
+                </small>
+            </div>
+        </div>
+    }
+}
