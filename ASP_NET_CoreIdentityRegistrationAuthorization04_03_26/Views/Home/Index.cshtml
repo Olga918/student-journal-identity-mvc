@@ -1,19 +1,19 @@
-@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.BlogPost>
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.UserPost>
 @{
-    ViewData["Title"] = "Blog";
+    ViewData["Title"] = "Feed";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>All Blog Articles</h2>
+    <h2>Posts feed</h2>
     @if (User.Identity?.IsAuthenticated == true)
     {
-        <a class="btn btn-primary" asp-controller="Blog" asp-action="Create">New article</a>
+        <a class="btn btn-primary" asp-controller="Posts" asp-action="Create">New post</a>
     }
 </div>
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">No articles yet.</div>
+    <div class="alert alert-info">No posts to show.</div>
 }
 else
 {
@@ -22,11 +22,11 @@ else
         <div class="card mb-3">
             <div class="card-body">
                 <h4 class="card-title">@post.Title</h4>
-                <p class="card-text">@post.Description</p>
+                <p class="card-text">@post.Content</p>
                 <small class="text-muted">
-                    Published: @post.PublishedAt.ToLocalTime().ToString("g")
-                    |
                     Author: @(post.Author?.FullName ?? post.Author?.Email ?? "Unknown")
+                    | @post.Visibility
+                    | @post.CreatedAt.ToLocalTime().ToString("g")
                 </small>
             </div>
         </div>

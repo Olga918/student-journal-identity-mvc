@@ -1,0 +1,28 @@
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Friends";
+}
+
+@if (TempData["FriendsMessage"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My friends</h2>
+    <a class="btn btn-primary" asp-action="Send">Add friend</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No friends yet.</div>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var f in Model)
+        {
+            <li class="list-group-item">@(f.FullName ?? f.Email)</li>
+        }
+    </ul>
+}

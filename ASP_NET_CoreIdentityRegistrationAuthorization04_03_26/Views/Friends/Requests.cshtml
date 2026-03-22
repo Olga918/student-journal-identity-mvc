@@ -1,0 +1,47 @@
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.FriendRequest>
+@{
+    ViewData["Title"] = "Friend requests";
+}
+
+@if (TempData["FriendsMessage"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<h2>Incoming requests</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No pending requests.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@(r.Requester?.Email)</td>
+                <td>@r.CreatedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    <form asp-action="Accept" asp-route-id="@r.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-success">Accept</button>
+                    </form>
+                    <form asp-action="Reject" asp-route-id="@r.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Decline</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -10,6 +10,9 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data
         public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
         public DbSet<Subject> Subjects => Set<Subject>();
         public DbSet<GradeEntry> GradeEntries => Set<GradeEntry>();
+        public DbSet<UserPost> UserPosts => Set<UserPost>();
+        public DbSet<FriendRequest> FriendRequests => Set<FriendRequest>();
+        public DbSet<Friendship> Friendships => Set<Friendship>();
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -54,6 +57,44 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data
                     .WithMany(s => s.GradeEntries)
                     .HasForeignKey(g => g.SubjectId)
                     .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<UserPost>(entity =>
+            {
+                entity.Property(p => p.Title).HasMaxLength(200).IsRequired();
+                entity.Property(p => p.Content).HasMaxLength(8000);
+                entity.HasOne(p => p.Author)
+                    .WithMany(u => u.UserPosts)
+                    .HasForeignKey(p => p.AuthorId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<FriendRequest>(entity =>
+            {
+                entity.HasOne(fr => fr.Requester)
+                    .WithMany(u => u.SentFriendRequests)
+                    .HasForeignKey(fr => fr.RequesterId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(fr => fr.Addressee)
+                    .WithMany(u => u.ReceivedFriendRequests)
+                    .HasForeignKey(fr => fr.AddresseeId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<Friendship>(entity =>
+            {
+                entity.HasOne(f => f.User)
+                    .WithMany(u => u.Friendships)
+                    .HasForeignKey(f => f.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(f => f.Friend)
+                    .WithMany(u => u.FriendOf)
+                    .HasForeignKey(f => f.FriendUserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasIndex(f => new { f.UserId, f.FriendUserId }).IsUnique();
             });
         }
     }

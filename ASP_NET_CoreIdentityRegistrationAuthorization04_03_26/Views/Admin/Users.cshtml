@@ -1,0 +1,33 @@
+@model IEnumerable<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Users";
+    var rows = (List<(ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser User, IList<string> Roles, bool Locked)>)ViewBag.UserRows;
+}
+
+@if (TempData["AdminMessage"] is string amsg)
+{
+    <div class="alert alert-success">@amsg</div>
+}
+
+<h2>Users</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Locked</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in rows)
+    {
+        <tr>
+            <td>@row.User.Email</td>
+            <td>@string.Join(", ", row.Roles)</td>
+            <td>@(row.Locked ? "Yes" : "No")</td>
+            <td><a class="btn btn-sm btn-primary" asp-action="EditUser" asp-route-id="@row.User.Id">Edit</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

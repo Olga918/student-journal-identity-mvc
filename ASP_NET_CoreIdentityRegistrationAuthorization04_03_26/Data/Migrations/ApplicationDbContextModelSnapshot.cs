@@ -131,6 +131,63 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data.Migrations
                     b.ToTable("BlogPosts");
                 });
 
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.FriendRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddresseeId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RequesterId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddresseeId");
+
+                    b.HasIndex("RequesterId");
+
+                    b.ToTable("FriendRequests");
+                });
+
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.Friendship", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FriendUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FriendUserId");
+
+                    b.HasIndex("UserId", "FriendUserId")
+                        .IsUnique();
+
+                    b.ToTable("Friendships");
+                });
+
             modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.GradeEntry", b =>
                 {
                     b.Property<int>("Id")
@@ -220,6 +277,46 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Subjects");
+                });
+
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.UserPost", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .HasMaxLength(8000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsHiddenByModerator")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Visibility")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.ToTable("UserPosts");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -370,6 +467,44 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data.Migrations
                     b.Navigation("Author");
                 });
 
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.FriendRequest", b =>
+                {
+                    b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "Addressee")
+                        .WithMany("ReceivedFriendRequests")
+                        .HasForeignKey("AddresseeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "Requester")
+                        .WithMany("SentFriendRequests")
+                        .HasForeignKey("RequesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Addressee");
+
+                    b.Navigation("Requester");
+                });
+
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.Friendship", b =>
+                {
+                    b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "Friend")
+                        .WithMany("FriendOf")
+                        .HasForeignKey("FriendUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "User")
+                        .WithMany("Friendships")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Friend");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.GradeEntry", b =>
                 {
                     b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "Student")
@@ -398,6 +533,17 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.UserPost", b =>
+                {
+                    b.HasOne("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.ApplicationUser", "Author")
+                        .WithMany("UserPosts")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -455,9 +601,19 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Data.Migrations
                 {
                     b.Navigation("BlogPosts");
 
+                    b.Navigation("FriendOf");
+
+                    b.Navigation("Friendships");
+
                     b.Navigation("GradeEntries");
 
                     b.Navigation("Notes");
+
+                    b.Navigation("ReceivedFriendRequests");
+
+                    b.Navigation("SentFriendRequests");
+
+                    b.Navigation("UserPosts");
                 });
 
             modelBuilder.Entity("ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.Subject", b =>

@@ -1,0 +1,31 @@
+@model ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.AdminUserEditViewModel
+@using ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models
+@{
+    ViewData["Title"] = "Edit user";
+}
+
+<h2>Edit user</h2>
+<p>@Model.Email</p>
+
+<form asp-action="EditUser" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <h5>Roles</h5>
+    @for (var i = 0; i < Model.RoleSelections.Count; i++)
+    {
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="selectedRoles" value="@Model.RoleSelections[i].Value"
+                   id="role_@i" @(Model.RoleSelections[i].Selected ? "checked" : null) />
+            <label class="form-check-label" for="role_@i">@Model.RoleSelections[i].Text</label>
+        </div>
+    }
+
+    <div class="form-check mt-3">
+        <input class="form-check-input" type="checkbox" name="lockAccount" value="true" id="lockAccount" @(Model.IsLockedOut ? "checked" : null) />
+        <label class="form-check-label" for="lockAccount">Lock account</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <a asp-action="Users" class="btn btn-secondary mt-3">Back</a>
+</form>

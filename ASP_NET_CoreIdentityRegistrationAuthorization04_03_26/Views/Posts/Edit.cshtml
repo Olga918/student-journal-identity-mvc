@@ -1,0 +1,47 @@
+@model ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.UserPost
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Edit post";
+    var owner = User.FindFirstValue(ClaimTypes.NameIdentifier) == Model.AuthorId;
+}
+
+<h2>Edit post</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Content" class="form-label"></label>
+        <textarea asp-for="Content" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+    @if (owner)
+    {
+        <div class="mb-3">
+            <label asp-for="Visibility" class="form-label"></label>
+            <select asp-for="Visibility" class="form-select" asp-items="Html.GetEnumSelectList<ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Models.PostVisibility>()"></select>
+        </div>
+    }
+    else
+    {
+        <input type="hidden" asp-for="Visibility" />
+        <p class="text-muted">Moderator edit: visibility stays public.</p>
+    }
+    <button type="submit" class="btn btn-primary">Save</button>
+    @if (User.IsInRole("Moderator") || User.IsInRole("Admin"))
+    {
+        <a asp-action="Moderate" class="btn btn-secondary">Back to moderation</a>
+    }
+    else
+    {
+        <a asp-action="MyPosts" class="btn btn-secondary">Cancel</a>
+    }
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

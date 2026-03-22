@@ -1,0 +1,11 @@
+@page
+@model ConfirmEmailModel
+@{
+    ViewData["Title"] = "Confirm email";
+}
+
+<h1>@ViewData["Title"]</h1>
+<div>
+    <p>@Model.StatusMessage</p>
+    <p><a asp-area="" asp-controller="Home" asp-action="Index">Home</a> | <a asp-page="./Login">Log in</a></p>
+</div>

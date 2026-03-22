@@ -127,7 +127,7 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Areas.Identity.P
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
-            returnUrl ??= Url.Content("~/Profile");
+            returnUrl ??= Url.Content("~/");
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
@@ -146,6 +146,8 @@ namespace ASP_NET_CoreIdentityRegistrationAuthorization04_03_26.Areas.Identity.P
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User created a new account with password.");
+
+                    await _userManager.AddToRoleAsync(user, ApplicationRoles.User);
 
                     var userId = await _userManager.GetUserIdAsync(user);
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);

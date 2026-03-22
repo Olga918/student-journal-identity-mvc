@@ -1,0 +1,11 @@
+@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Register confirmation";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>
+    Check the application log (console / debug output) for the confirmation link, or use <a asp-page="./ResendEmailConfirmation">resend confirmation</a>.
+</p>
+<p>Registered email: <strong>@Model.Email</strong></p>
